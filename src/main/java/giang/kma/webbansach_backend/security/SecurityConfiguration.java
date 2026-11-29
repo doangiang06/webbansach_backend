@@ -34,9 +34,9 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
 
     http.authorizeHttpRequests(configurer ->
             configurer
-                    .requestMatchers(HttpMethod.GET, "/sach").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/hinh-anh").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/nguoi-dung").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, Endpoints.PUBLIC_GET_ENDPOINTS).permitAll()
+                .requestMatchers(HttpMethod.POST,Endpoints.PUBLIC_POST_ENDPOINTS).permitAll()
+                .requestMatchers(HttpMethod.GET, Endpoints.ADMIN_GET_ENDPOINTS).hasAllAuthorities("ADMIN")
     );
 
     http.httpBasic(Customizer.withDefaults());
