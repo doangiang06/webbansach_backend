@@ -50,8 +50,29 @@ public class TaikhoanService {
     private void guiEmaiKichHoat(String email ,String maKichHoat){
         String subject = "Kích hoạt tài khoản của bạn tại WebBanSach";
         String text = "Vui lòng sử dụng mã sau để kích hoạt tài khoản <"+email+">:<br/> <h1>"+maKichHoat+"<h1>";
+       text+="<br/> Click vào đường link để kích hoạt tài khoản: ";
+       String url = "http://localhost:3000/kich-hoat/"+email+"/"+maKichHoat;// đường link otiw phàn font end kích hoạt
+        text+=("<br/> <a href="+url +">"+url+"</a> ");
         emailService.sendMessage("giangdoan417@gmail.com", email, subject, text);
     }
+public ResponseEntity<?> kichHoatTaiKhoan(String email,String maKichHoat){
+    NguoiDung nguoiDung =nguoiDungRepository.findByEmail(email);
+       if(nguoiDung==null){
+        return ResponseEntity.badRequest().body(new ThongBaoLoi("Người dùng không tòn tại"));
+       }
+        if(nguoiDung.isDaKichHoat()){
+        return ResponseEntity.badRequest().body(new ThongBaoLoi("Tài khoản đã kích hoạt"));
+       }
 
-
+       if(maKichHoat.equals(nguoiDung.getMaKichHoat())){
+        nguoiDung.setDaKichHoat(true);
+        nguoiDungRepository.save(nguoiDung);
+        return ResponseEntity.ok("Kích hoạt tài khoản thành công");
+       }
+       else{
+        return ResponseEntity.badRequest().body(new ThongBaoLoi("mã kích hoạt của bạn không chính xác"));
+       }
+    }
 }
+
+
