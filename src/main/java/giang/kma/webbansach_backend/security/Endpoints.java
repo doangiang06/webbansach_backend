@@ -9,6 +9,7 @@ public class Endpoints {
     "/nguoi-dung/search/existsByTenDangNhap",
     "/nguoi-dung/search/existsByEmail",
 };
+public static final String front_end_host ="http://localhost:3000";
 
 public static final String[] PUBLIC_POST_ENDPOINTS = {
     "/tai-khoan/dang-ky"

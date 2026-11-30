@@ -1,5 +1,7 @@
 package giang.kma.webbansach_backend.security;
 
+import java.util.Arrays;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,17 +11,17 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
 
 import giang.kma.webbansach_backend.service.UserService;
 
 @Configuration
 public class SecurityConfiguration {
-
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
+@Bean
+public BCryptPasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();
+}
+ 
     @Bean
     public DaoAuthenticationProvider authenticationProvider(
             UserService userService,
@@ -31,7 +33,20 @@ public class SecurityConfiguration {
     }
    @Bean
 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+ http.cors(cors -> {
+        cors.configurationSource(request -> {
+            CorsConfiguration corsConfig = new CorsConfiguration();
 
+            corsConfig.addAllowedOrigin(Endpoints.front_end_host);
+
+            corsConfig.setAllowedMethods(
+                    Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+
+            corsConfig.addAllowedHeader("*");
+
+            return corsConfig;
+        });
+    });
     http.authorizeHttpRequests(configurer ->
             configurer
                 .requestMatchers(HttpMethod.GET, Endpoints.PUBLIC_GET_ENDPOINTS).permitAll()

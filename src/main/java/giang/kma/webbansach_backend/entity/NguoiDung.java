@@ -47,6 +47,10 @@ private String soDienThoai;
 private String diaChiMuaHang;
 @Column (name = "dia_chi_giao_hang")
 private String diaChiGiaoHang;
+@Column (name = "da_kich_hoat")
+private boolean daKichHoat;
+@Column (name = "ma_kich_hoat")
+private String maKichHoat;
 //1 người dùng nhiều đánh giá
     @OneToMany (mappedBy = "nguoiDung", fetch=FetchType.LAZY,cascade ={
         CascadeType.PERSIST,
@@ -81,4 +85,42 @@ private List<Quyen> danhSachQuyen;
     })
 
 private List<DonHang> danhSachDonHang;
+public boolean isDaKichHoat() {
+    return daKichHoat;
 }
+
+public void setDaKichHoat(boolean daKichHoat) {
+    this.daKichHoat = daKichHoat;
+}
+
+public String getMaKichHoat() {
+    return maKichHoat;
+}
+
+public void setMaKichHoat(String maKichHoat) {
+    this.maKichHoat = maKichHoat;
+}
+
+@Override
+public String toString() {
+    return "NguoiDung{" +
+            "maNguoiDung=" + maNguoiDung +
+            ", hoDem='" + hoDem + '\'' +
+            ", ten='" + ten + '\'' +
+            ", tenDangNhap='" + tenDangNhap + '\'' +
+            ", matKhau='" + matKhau + '\'' +
+            ", gioiTinh=" + gioiTinh +
+            ", email='" + email + '\'' +
+            ", soDienThoai='" + soDienThoai + '\'' +
+            ", diaChiMuaHang='" + diaChiMuaHang + '\'' +
+            ", diaChiGiaoHang='" + diaChiGiaoHang + '\'' +
+            ", daKichHoat=" + daKichHoat +
+            ", maKichHoat='" + maKichHoat + '\'' +
+            ", danhSachSuDanhGia=" + danhSachSuDanhGia +
+            ", danhSachSachYeuThich=" + danhSachSachYeuThich +
+            ", danhSachQuyen=" + danhSachQuyen +
+            ", danhSachDonHang=" + danhSachDonHang +
+            '}';
+}
+}
+
