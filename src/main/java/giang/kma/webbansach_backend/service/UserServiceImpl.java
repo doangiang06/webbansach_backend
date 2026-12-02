@@ -29,7 +29,13 @@ public UserServiceImpl(NguoiDungRepository nguoiDungRepository, QuyenRepository 
     this.nguoiDungRepository = nguoiDungRepository;
     this.quyenRepository = quyenRepository;
 }
-
+ /**
+     * Tìm người dùng theo tên đăng nhập.
+     */
+    @Override
+    public NguoiDung findByUsername(String tenDangNhap) {
+        return nguoiDungRepository.findByTenDangNhap(tenDangNhap);
+    }
     /**
      * Spring Security gọi hàm này khi người dùng đăng nhập.
      */
@@ -38,8 +44,8 @@ public UserServiceImpl(NguoiDungRepository nguoiDungRepository, QuyenRepository 
             throws UsernameNotFoundException {
 
         // Tìm người dùng theo tên đăng nhập
-        NguoiDung nguoiDung =
-                nguoiDungRepository.findByTenDangNhap(username);
+        NguoiDung nguoiDung= findByUsername(username);
+     
 
         // Không tìm thấy tài khoản
         if (nguoiDung == null) {
@@ -69,11 +75,5 @@ public UserServiceImpl(NguoiDungRepository nguoiDungRepository, QuyenRepository 
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Tìm người dùng theo tên đăng nhập.
-     */
-    @Override
-    public NguoiDung findByUsername(String tenDangNhap) {
-        return nguoiDungRepository.findByTenDangNhap(tenDangNhap);
-    }
+   
 }

@@ -3,11 +3,15 @@ package giang.kma.webbansach_backend.service;
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import giang.kma.webbansach_backend.entity.NguoiDung;
+import giang.kma.webbansach_backend.entity.Quyen;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -20,11 +24,36 @@ public class jwtService {
     // chìa khóa bí mật
     private static final String SECRET =
             "5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437";
+            @Autowired 
+            private  UserService userService;
             
 // tạo jwwt tê đăng nhập 
             public String generateToken(String tenDangNhap ){
                 Map<String,Object> claims = new HashMap<>();
-                claims.put("isAdmin",true);
+                NguoiDung nguoiDung= userService.findByUsername(tenDangNhap);
+                boolean isAdmin = false;
+                boolean isStaff = false;
+                boolean isUser = false;
+                if(nguoiDung!=null&&nguoiDung.getDanhSachQuyen().size()>0){
+                    List<Quyen> list = nguoiDung.getDanhSachQuyen();
+                    for(Quyen quyen : list){
+                        if(quyen.getTenQuyen().equals("ADMIN")){
+                            isAdmin=true;
+                        }
+                        if(quyen.getTenQuyen().equals("STAFF")){
+                            isStaff=true;
+                        }
+                         if(quyen.getTenQuyen().equals("USER")){
+                            isUser=true;
+                        }
+                    }
+                    
+
+                }
+                claims.put("isAdmin", isAdmin);
+                claims.put("isStaff", isStaff);
+                claims.put("isUser", isUser);
+              
                 return createToken(claims,tenDangNhap);
 
             }

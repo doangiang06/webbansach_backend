@@ -25,6 +25,13 @@ public static final String[] PUBLIC_POST_ENDPOINTS = {
 
   
 };
+public static final String[] ADMIN_POST_ENDPOINTS = {
+
+    "/sach",
+   
+
+  
+};
 
 
 }
