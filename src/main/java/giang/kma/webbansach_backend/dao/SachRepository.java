@@ -23,4 +23,9 @@ public interface SachRepository extends JpaRepository<Sach, Integer> {
               Page<Sach> findByTenSachContainingAndDanhSachTheLoai_MaTheLoai(@RequestParam("tenSach") String tenSach,
             @RequestParam("maTheLoai") int maTheLoai,
             Pageable pageable);
+            // Kiểm tra có sách nào thuộc thể loại này không (dùng khi xóa TheLoai)
+boolean existsByDanhSachTheLoai_MaTheLoai(int maTheLoai);
+
+// Đếm số sách thuộc thể loại (để báo cho user biết)
+long countByDanhSachTheLoai_MaTheLoai(int maTheLoai);
 }

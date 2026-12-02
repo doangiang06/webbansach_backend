@@ -15,6 +15,8 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
+// Thêm import
+import com.fasterxml.jackson.annotation.JsonIgnore;
 @Data    
 @Entity 
 @Table (name = "sach")
@@ -68,6 +70,7 @@ public class Sach {
     })
     List<SuDanhGia> danhSachDanhGia;
     //một quyển sách có nhiều chi tiết đơn hàng
+    @JsonIgnore
      @OneToMany (mappedBy = "sach", fetch=FetchType.LAZY,cascade ={//nhiều nhiều
         CascadeType.PERSIST,
         CascadeType.MERGE,CascadeType.DETACH
@@ -76,6 +79,7 @@ public class Sach {
     })
     List<ChiTietDonHang> danhSachChiTietDonHang;//đã đặt
    //trong quá trình dặt  có thể gộp hai thằng làm 1
+   @JsonIgnore
     @OneToMany (mappedBy = "sach", fetch=FetchType.LAZY,cascade ={//nhiều nhiều
         CascadeType.PERSIST,
         CascadeType.MERGE,CascadeType.DETACH

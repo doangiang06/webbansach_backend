@@ -1,37 +1,48 @@
 package giang.kma.webbansach_backend.security;
 
 public class Endpoints {
-   public static final String[] PUBLIC_GET_ENDPOINTS = {
-    "/sach",
-    "/sach/**",
-    "/hinh-anh",
-    "/hinh-anh/**",
-    "/nguoi-dung/search/existsByTenDangNhap",
-    "/nguoi-dung/search/existsByEmail",
-    "/tai-khoan/kich-hoat"
-};
-public static final String front_end_host ="http://localhost:3000";
+    public static final String front_end_host = "http://localhost:3000";
 
-public static final String[] PUBLIC_POST_ENDPOINTS = {
-    "/tai-khoan/dang-ky",
-     "/tai-khoan/dang-nhap",
-    
-};
+    // ===== GET công khai =====
+    public static final String[] PUBLIC_GET_ENDPOINTS = {
+        "/sach",
+        "/sach/**",
+        "/hinh-anh",
+        "/hinh-anh/**",
+        "/the-loai",          // ← THÊM: xem thể loại công khai
+        "/the-loai/**",       // ← THÊM
+        "/nguoi-dung/search/existsByTenDangNhap",
+        "/nguoi-dung/search/existsByEmail",
+        "/tai-khoan/kich-hoat"
+    };
 
-  public static final String[] ADMIN_GET_ENDPOINTS = {
+    // ===== POST công khai =====
+    public static final String[] PUBLIC_POST_ENDPOINTS = {
+        "/tai-khoan/dang-ky",
+        "/tai-khoan/dang-nhap"
+    };
 
-    "/nguoi-dung",
-    "/nguoi-dung/**"
+    // ===== GET chỉ ADMIN =====
+    public static final String[] ADMIN_GET_ENDPOINTS = {
+        "/nguoi-dung",
+        "/nguoi-dung/**"
+    };
 
-  
-};
-public static final String[] ADMIN_POST_ENDPOINTS = {
+    // ===== POST chỉ ADMIN =====
+    public static final String[] ADMIN_POST_ENDPOINTS = {
+        "/sach",
+        "/the-loai"           // ← THÊM: tạo thể loại
+    };
 
-    "/sach",
-   
+    // ===== PUT chỉ ADMIN (MỚI) =====
+    public static final String[] ADMIN_PUT_ENDPOINTS = {
+        "/sach/**",
+        "/the-loai/**"        // ← THÊM: sửa thể loại
+    };
 
-  
-};
-
-
+    // ===== DELETE chỉ ADMIN (MỚI) =====
+    public static final String[] ADMIN_DELETE_ENDPOINTS = {
+        "/sach/**",
+        "/the-loai/**"        // ← THÊM: xóa thể loại
+    };
 }

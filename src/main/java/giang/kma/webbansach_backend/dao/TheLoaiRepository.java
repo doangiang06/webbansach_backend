@@ -6,7 +6,8 @@ import org.springframework.stereotype.Repository;
 
 import giang.kma.webbansach_backend.entity.TheLoai;
 
-@RepositoryRestResource (path = "the-loai")
+@Repository 
 public interface TheLoaiRepository extends JpaRepository<TheLoai, Integer> {
-
+// JpaRepository đã có: findAll, findById, save, deleteById, existsById...
+    boolean existsByTenTheLoai(String tenTheLoai);
 }

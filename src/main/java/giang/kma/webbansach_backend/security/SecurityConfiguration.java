@@ -47,33 +47,31 @@ public AuthenticationManager authenticationManager(
     }
    @Bean
 public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
- http.cors(cors -> {
+    http.cors(cors -> {
         cors.configurationSource(request -> {
             CorsConfiguration corsConfig = new CorsConfiguration();
-
             corsConfig.addAllowedOrigin(Endpoints.front_end_host);
-
             corsConfig.setAllowedMethods(
-                    Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-
+                Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
             corsConfig.addAllowedHeader("*");
-
             return corsConfig;
         });
     });
+
     http.authorizeHttpRequests(configurer ->
-            configurer
-                .requestMatchers(HttpMethod.GET, Endpoints.PUBLIC_GET_ENDPOINTS).permitAll()
-                .requestMatchers(HttpMethod.POST,Endpoints.PUBLIC_POST_ENDPOINTS).permitAll()
-                .requestMatchers(HttpMethod.GET, Endpoints.ADMIN_GET_ENDPOINTS).hasAllAuthorities("ADMIN")
-                 .requestMatchers(HttpMethod.POST, Endpoints.ADMIN_POST_ENDPOINTS).hasAllAuthorities("ADMIN")
+        configurer
+            .requestMatchers(HttpMethod.GET,    Endpoints.PUBLIC_GET_ENDPOINTS).permitAll()
+            .requestMatchers(HttpMethod.POST,   Endpoints.PUBLIC_POST_ENDPOINTS).permitAll()
+            .requestMatchers(HttpMethod.GET,    Endpoints.ADMIN_GET_ENDPOINTS).hasAuthority("ADMIN")
+            .requestMatchers(HttpMethod.POST,   Endpoints.ADMIN_POST_ENDPOINTS).hasAuthority("ADMIN")
+            .requestMatchers(HttpMethod.PUT,    Endpoints.ADMIN_PUT_ENDPOINTS).hasAuthority("ADMIN")
+            .requestMatchers(HttpMethod.DELETE, Endpoints.ADMIN_DELETE_ENDPOINTS).hasAuthority("ADMIN")
+            .anyRequest().authenticated()
     );
+
     http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
-    http.sessionManagement((session)->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-
-
+    http.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
     http.httpBasic(Customizer.withDefaults());
-
     http.csrf(csrf -> csrf.disable());
 
     return http.build();

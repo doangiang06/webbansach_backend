@@ -16,6 +16,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * TheLoai
@@ -44,6 +45,7 @@ public class TheLoai {
     inverseJoinColumns=@JoinColumn (name="ma_sach")//cấu hình quan hệ tương tự bên sách chỉ ngược lại, với các cột ma_the_loai và ma_sach
 // 
 )
+    @JsonIgnore
     private List<Sach> danhSachQuyenSach;
 
 }
