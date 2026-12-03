@@ -1,8 +1,11 @@
 package giang.kma.webbansach_backend.controller;
 
 import org.springframework.security.core.AuthenticationException;
-
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.Authentication;
+
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -63,11 +66,16 @@ public ResponseEntity<?> dangNhap(
                         )
                 );
                 // xác thục thành công tạo token
-                if(authentication.isAuthenticated()){
-                    final String jwt = jwtService.generateToken(loginRequest.getUsername());
-                    return ResponseEntity.ok(new jwtResponse(jwt));
-
-                }
+if(authentication.isAuthenticated()){
+    final String jwt = jwtService.generateToken(loginRequest.getUsername());
+    
+    // Lấy danh sách quyền (VD: "ADMIN" hoặc "USER")
+    String roles = authentication.getAuthorities().stream()
+            .map(GrantedAuthority::getAuthority)
+            .collect(Collectors.joining(","));
+            
+    return ResponseEntity.ok(new jwtResponse(jwt, roles)); // Truyền thêm roles
+}
 
        
 

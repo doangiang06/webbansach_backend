@@ -9,8 +9,10 @@ public class Endpoints {
         "/sach/**",
         "/hinh-anh",
         "/hinh-anh/**",
-        "/the-loai",          // ← THÊM: xem thể loại công khai
-        "/the-loai/**",       // ← THÊM
+        "/the-loai",         
+        "/the-loai/**", 
+        "/su-danh-gia",     
+        "/su-danh-gia/**",   
         "/nguoi-dung/search/existsByTenDangNhap",
         "/nguoi-dung/search/existsByEmail",
         "/tai-khoan/kich-hoat"
